@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影墨时光 · 影视库</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:#faf8f5;color:#1e1e2a;}
+        .navbar{background:rgba(255,253,250,0.96);backdrop-filter:blur(4px);padding:0.8rem 0;}
+        .navbar-brand{font-weight:700;font-size:1.7rem;color:#2c3e3b!important;}
+        .navbar-brand i{color:#b87333;}
+        .nav-link{font-weight:500;color:#3a3a44!important;margin:0 0.3rem;text-decoration:none;}
+        .nav-link:hover,.nav-link.active{color:#b87333!important;}
+        .filter-bar{background:#fff;border-radius:48px;padding:0.5rem 1rem;margin-bottom:2rem;box-shadow:0 2px 8px rgba(0,0,0,0.03);}
+        .btn-filter{background:transparent;border:none;padding:0.5rem 1.3rem;border-radius:40px;font-weight:500;transition:0.2s;}
+        .btn-filter.active{background:#b87333;color:white;}
+        .card-movie{border:none;border-radius:24px;background:white;transition:0.2s;box-shadow:0 12px 28px rgba(0,0,0,0.05);height:100%;}
+        .card-movie:hover{transform:translateY(-5px);}
+        .card-img-top{border-radius:20px 20px 0 0;object-fit:cover;height:240px;width:100%;}
+        .card-body{padding:1.25rem 1.5rem 1.5rem;}
+        .card-body .movie-title{font-size:1.05rem;margin-top:0.4rem;margin-bottom:0.15rem;}
+        .card-body .movie-meta{color:#6c757d;font-size:0.85rem;margin-bottom:0.5rem;}
+        .card-body .movie-review{font-size:0.88rem;line-height:1.6;color:#444;margin-top:0.5rem;margin-bottom:0.8rem;}
+        .rating-star{color:#f5b342;font-size:0.95rem;}
+        .search-input{border-radius:40px;padding:0.5rem 1.2rem;border:1px solid #e0ddd8;background:#fff;width:220px;}
+        .search-input:focus{box-shadow:0 0 0 3px rgba(184,115,51,0.15);border-color:#b87333;}
+        .pagination .page-link{border:none;border-radius:40px;margin:0 3px;padding:0.5rem 1rem;color:#444;font-weight:500;background:transparent;}
+        .pagination .page-link:hover{background:#f0ebe4;color:#2c3e3b;}
+        .pagination .page-item.active .page-link{background:#b87333;color:#fff;border-radius:40px;}
+        .pagination .page-item.disabled .page-link{color:#bbb;background:transparent;}
+        .page-info{color:#6c757d;font-size:0.9rem;}
+        footer{background:#1e2a28;color:#cccbc7;padding:2rem 0;margin-top:3rem;}
+        @media(max-width:768px){.filter-bar .d-flex{flex-wrap:wrap;gap:8px;}}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-film"></i> 影墨时光</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarMain"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link active" href="movies.html">影视库</a></li>
+                <li class="nav-item"><a class="nav-link" href="books.html">书库</a></li>
+                <li class="nav-item"><a class="nav-link" href="mytime.html">我的时光</a></li>
+                <li class="nav-item"><a class="nav-link" href="notes.html">推荐笔记</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">管理台</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <h2 class="fw-bold mb-4" style="color:#2c3e3b;">🎬 影视时光机</h2>
+    <div class="filter-bar d-flex justify-content-between align-items-center flex-wrap">
+        <div class="d-flex gap-2" id="filterGroup">
+            <button class="btn-filter active" data-type="all">全部</button>
+            <button class="btn-filter" data-type="movie">电影</button>
+            <button class="btn-filter" data-type="tv">剧集</button>
+            <button class="btn-filter" data-type="docu">纪录片</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索影片...">
+    </div>
+    <div class="row g-4" id="moviesListContainer">加载中...</div>
+    <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+        <span class="page-info" id="pageInfo"></span>
+        <nav>
+            <ul class="pagination mb-0" id="pagination"></ul>
+        </nav>
+    </div>
+</main>
+
+<footer><div class="container text-center small">© 2025 影墨时光 · 数据与首页/管理台同步</div></footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const PAGE_SIZE = 8;
+    let currentType = "all";
+    let searchKeyword = "";
+    let currentPage = 1;
+    let allFiltered = [];
+
+    function ensureMovies() {
+        let movies = JSON.parse(localStorage.getItem('moviesData') || '[]');
+        if (movies.length < 30) {
+            const fullMovies = [
+                { id:1, title:"奥本海默", type:"movie", year:"2023", rating:8.9, shortReview:"诺兰史诗，原子弹下的道德拷问", img:"https://picsum.photos/id/0/400/260" },
+                { id:2, title:"蜘蛛侠：纵横宇宙", type:"movie", year:"2023", rating:8.6, shortReview:"动画视觉巅峰，多元宇宙狂欢", img:"https://picsum.photos/id/1/400/260" },
+                { id:3, title:"最后生还者", type:"tv", year:"2023", rating:9.0, shortReview:"末日温情，顶级改编", img:"https://picsum.photos/id/2/400/260" },
+                { id:4, title:"地球脉动III", type:"docu", year:"2023", rating:9.5, shortReview:"每一帧都是壁纸，自然礼赞", img:"https://picsum.photos/id/3/400/260" },
+                { id:5, title:"过往人生", type:"movie", year:"2023", rating:8.2, shortReview:"东亚移民的细腻情书", img:"https://picsum.photos/id/20/400/260" },
+                { id:6, title:"肖申克的救赎", type:"movie", year:"1994", rating:9.7, shortReview:"希望是穿破高墙的羽翼", img:"https://picsum.photos/id/4/400/260" },
+                { id:7, title:"霸王别姬", type:"movie", year:"1993", rating:9.6, shortReview:"风华绝代，人生如戏", img:"https://picsum.photos/id/5/400/260" },
+                { id:8, title:"星际穿越", type:"movie", year:"2014", rating:9.4, shortReview:"穿越时空的父女深情", img:"https://picsum.photos/id/6/400/260" },
+                { id:9, title:"盗梦空间", type:"movie", year:"2010", rating:9.3, shortReview:"梦中梦中梦，烧脑神作", img:"https://picsum.photos/id/7/400/260" },
+                { id:10, title:"黑暗骑士", type:"movie", year:"2008", rating:9.2, shortReview:"超级英雄电影的巅峰", img:"https://picsum.photos/id/8/400/260" },
+                { id:11, title:"让子弹飞", type:"movie", year:"2010", rating:9.1, shortReview:"站着把钱挣了", img:"https://picsum.photos/id/9/400/260" },
+                { id:12, title:"绝命毒师", type:"tv", year:"2008", rating:9.6, shortReview:"化学老师变毒枭的史诗", img:"https://picsum.photos/id/10/400/260" },
+                { id:13, title:"权力的游戏", type:"tv", year:"2011", rating:9.4, shortReview:"维斯特洛大陆的权力游戏", img:"https://picsum.photos/id/11/400/260" },
+                { id:14, title:"大明王朝1566", type:"tv", year:"2007", rating:9.7, shortReview:"国产历史剧的巅峰", img:"https://picsum.photos/id/12/400/260" },
+                { id:15, title:"隐秘的角落", type:"tv", year:"2020", rating:8.9, shortReview:"国产悬疑的高光之作", img:"https://picsum.photos/id/13/400/260" },
+                { id:16, title:"蓝色星球II", type:"docu", year:"2017", rating:9.6, shortReview:"海洋深处的震撼之美", img:"https://picsum.photos/id/14/400/260" },
+                { id:17, title:"人类星球", type:"docu", year:"2011", rating:9.4, shortReview:"人与自然共生的奇迹", img:"https://picsum.photos/id/15/400/260" },
+                { id:18, title:"人生七年", type:"docu", year:"1964", rating:9.3, shortReview:"用一生拍摄的纪录片", img:"https://picsum.photos/id/16/400/260" },
+                { id:19, title:"寻梦环游记", type:"movie", year:"2017", rating:9.1, shortReview:"死亡不是终点，遗忘才是", img:"https://picsum.photos/id/17/400/260" },
+                { id:20, title:"千与千寻", type:"movie", year:"2001", rating:9.4, shortReview:"宫崎骏的奇幻世界", img:"https://picsum.photos/id/18/400/260" },
+                { id:21, title:"楚门的世界", type:"movie", year:"1998", rating:9.3, shortReview:"全世界都在陪你演戏", img:"https://picsum.photos/id/19/400/260" },
+                { id:22, title:"控方证人", type:"movie", year:"1957", rating:9.6, shortReview:"反转鼻祖，经典永不过时", img:"https://picsum.photos/id/21/400/260" },
+                { id:23, title:"头脑特工队", type:"movie", year:"2015", rating:8.8, shortReview:"情绪世界的奇妙冒险", img:"https://picsum.photos/id/22/400/260" },
+                { id:24, title:"疯狂动物城", type:"movie", year:"2016", rating:9.2, shortReview:"偏见与梦想的动物乌托邦", img:"https://picsum.photos/id/23/400/260" },
+                { id:25, title:"山海情", type:"tv", year:"2021", rating:9.2, shortReview:"西海固的脱贫史诗", img:"https://picsum.photos/id/54/400/260" },
+                { id:26, title:"漫长的季节", type:"tv", year:"2023", rating:9.4, shortReview:"东北往事与悬疑交织", img:"https://picsum.photos/id/55/400/260" },
+                { id:27, title:"我在故宫修文物", type:"docu", year:"2016", rating:9.4, shortReview:"匠心传承，时间之匠", img:"https://picsum.photos/id/56/400/260" },
+                { id:28, title:"河西走廊", type:"docu", year:"2015", rating:9.7, shortReview:"一部波澜壮阔的史诗", img:"https://picsum.photos/id/57/400/260" },
+                { id:29, title:"美丽人生", type:"movie", year:"1997", rating:9.5, shortReview:"集中营里最美丽的谎言", img:"https://picsum.photos/id/58/400/260" },
+                { id:30, title:"教父", type:"movie", year:"1972", rating:9.3, shortReview:"男人的圣经，黑帮史诗", img:"https://picsum.photos/id/59/400/260" }
+            ];
+            localStorage.setItem('moviesData', JSON.stringify(fullMovies));
+        }
+    }
+
+    function renderMovies(page=1) {
+        ensureMovies();
+        let movies = JSON.parse(localStorage.getItem('moviesData') || '[]');
+        allFiltered = movies.filter(m => (currentType==="all" || m.type===currentType) && m.title.toLowerCase().includes(searchKeyword.toLowerCase()));
+        
+        let total = allFiltered.length;
+        let totalPages = Math.ceil(total / PAGE_SIZE) || 1;
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+        currentPage = page;
+
+        let start = (page - 1) * PAGE_SIZE;
+        let pageData = allFiltered.slice(start, start + PAGE_SIZE);
+
+        let html = pageData.map(m => `
+            <div class="col-lg-3 col-md-6">
+                <div class="card-movie h-100">
+                    <img src="${m.img}" class="card-img-top" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <div class="rating-star"><i class="bi bi-star-fill"></i> ${m.rating}</div>
+                        <div class="fw-bold movie-title">${m.title}</div>
+                        <div class="movie-meta">${m.year} · ${m.type==='movie'?'电影':(m.type==='tv'?'剧集':'纪录片')}</div>
+                        <p class="movie-review flex-grow-1">${m.shortReview}</p>
+                        <button class="btn btn-sm btn-outline-secondary rounded-pill add-watch align-self-start" data-title="${m.title}" style="margin-top:0.5rem;">
+                            <i class="bi bi-heart"></i> 想看
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        document.getElementById("moviesListContainer").innerHTML = html || `<div class="col-12 text-center py-5" style="color:#6c757d;">没有找到相关影片 🎞️</div>`;
+
+        document.getElementById("pageInfo").textContent = total > 0
+            ? `共 ${total} 部 · 第 ${page}/${totalPages} 页`
+            : '';
+
+        let phtml = '';
+        phtml += `<li class="page-item ${page<=1?'disabled':''}"><a class="page-link" data-page="${page-1}">‹</a></li>`;
+        
+        let startP = Math.max(1, page - 2);
+        let endP = Math.min(totalPages, page + 2);
+        if (startP > 1) { phtml += `<li class="page-item"><a class="page-link" data-page="1">1</a></li>${startP>2?'<li class="page-item disabled"><a class="page-link">…</a></li>':''}`; }
+        for (let i = startP; i <= endP; i++) {
+            phtml += `<li class="page-item ${i===page?'active':''}"><a class="page-link" data-page="${i}">${i}</a></li>`;
+        }
+        if (endP < totalPages) { phtml += `${endP<totalPages-1?'<li class="page-item disabled"><a class="page-link">…</a></li>':''}<li class="page-item"><a class="page-link" data-page="${totalPages}">${totalPages}</a></li>`; }
+        
+        phtml += `<li class="page-item ${page>=totalPages?'disabled':''}"><a class="page-link" data-page="${page+1}">›</a></li>`;
+        document.getElementById("pagination").innerHTML = phtml;
+        
+        $(".add-watch").off("click").on("click",function(){
+            let title=$(this).data("title");
+            let arr=JSON.parse(localStorage.getItem("yingshi_watchlist")||"[]");
+            if(!arr.includes(title)) arr.push(title);
+            localStorage.setItem("yingshi_watchlist",JSON.stringify(arr));
+            alert(`✨ "${title}" 已加入「我的时光」`);
+        });
+    }
+
+    $(document).on("click", ".page-link", function(){
+        let p = parseInt($(this).data("page"));
+        if (!isNaN(p)) renderMovies(p);
+    });
+
+    $("#filterGroup").on("click",".btn-filter",function(){
+        $(".btn-filter").removeClass("active");
+        $(this).addClass("active");
+        currentType=$(this).data("type");
+        renderMovies(1);
+    });
+    $("#searchInput").on("input",function(){ searchKeyword=$(this).val(); renderMovies(1); });
+    
+    renderMovies();
+</script>
+</body>
+</html>

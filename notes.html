@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推荐笔记 · 原创影评书评</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{background:#fefaf5;font-family:'Inter',sans-serif;}
+        .navbar{background:rgba(255,253,250,0.96);padding:0.8rem 0;}
+        .navbar-brand{font-weight:700;font-size:1.7rem;color:#2c3e3b!important;}
+        .navbar-brand i{color:#b87333;}
+        .nav-link{font-weight:500;color:#3a3a44!important;text-decoration:none;}
+        .nav-link:hover,.nav-link.active{color:#b87333!important;}
+        .note-card{border-radius:32px;overflow:hidden;background:white;margin-bottom:2rem;box-shadow:0 8px 20px rgba(0,0,0,0.05);transition:0.2s;}
+        .note-card:hover{transform:scale(1.01);}
+        .note-img{height:280px;object-fit:cover;width:100%;}
+        footer{background:#1e2a28;color:#cccbc7;padding:2rem 0;margin-top:3rem;}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-film"></i> 影墨时光</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarMain"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="movies.html">影视库</a></li>
+                <li class="nav-item"><a class="nav-link" href="books.html">书库</a></li>
+                <li class="nav-item"><a class="nav-link" href="mytime.html">我的时光</a></li>
+                <li class="nav-item"><a class="nav-link active" href="notes.html">推荐笔记</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">管理台</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <h2 class="mb-4 fw-bold"><i class="bi bi-pencil-square"></i> 小组原创·光影墨痕</h2>
+    <div class="row" id="notesContainer"></div>
+</main>
+
+<footer class="text-center py-4"><div class="container small">📝 所有评论均为小组原创撰写，共计6篇深度推荐</div></footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    const notesData = [
+        {title:"《鲸》：废墟里的父爱救赎",category:"影评",author:"林一",content:"达伦的电影总是逼近人性边缘，查理在濒死之际试图与女儿和解。布兰登·费舍用身体演绎出沉痛与宽恕，将自毁与奉献糅合成一首哀歌。每个角色都带着各自的枷锁，最终却在暴风雨中摘下面具。",img:"https://picsum.photos/id/111/800/500"},
+        {title:"《蜘蛛侠：纵横宇宙》—— 动画的无限可能",category:"影评",author:"陈屿",content:"视觉风格再次革新，故事核心关于成为自己而非追随命运。每个蜘蛛侠都是孤独的，但联结意味着勇气。彩蛋与情怀并非全部，真正打动人的是迈尔斯的反抗。",img:"https://picsum.photos/id/112/800/500"},
+        {title:"读《赶时间的人》：外卖箱里的诗集",category:"书评",author:"吴双",content:"王计兵的诗歌从电动车上摔落又被捡起，字句粗粝但滚烫。他写「生活是一边赶路一边拣拾星光」，把底层劳动者的尊严折叠进分秒里。值得一读再读。",img:"https://picsum.photos/id/113/800/500"},
+        {title:"《过往人生》—— 移民者的乡愁与姻缘",category:"影评",author:"刘念",content:"东亚式的隐忍与浪漫，十二年的重逢却比陌生人更克制。导演用极简镜头捕捉姻缘的宿命感，在静默中涌动乡愁。",img:"https://picsum.photos/id/114/800/500"},
+        {title:"杨苡口述：百年回响里的文学女儿",category:"书评",author:"张静",content:"她活过一个世纪，见证文学激荡，书里没有宏大叙事，只有鲜活的人和往事，朴素至极却动人肺腑。",img:"https://picsum.photos/id/115/800/500"},
+        {title:"《火山挚恋》：最危险的浪漫主义",category:"影评",author:"卡西",content:"卡蒂亚和莫里斯追逐火山，也追逐彼此的凝视。影像记录下滚烫岩浆与炽热爱意，最终奉献给自然。",img:"https://picsum.photos/id/116/800/500"}
+    ];
+    let html = notesData.map(n=>`<div class="col-md-6 mb-4"><div class="note-card"><img src="${n.img}" class="note-img"><div class="p-4"><span class="badge bg-secondary mb-2">${n.category}</span><h3>${n.title}</h3><p class="text-muted">✍️ ${n.author}</p><p>${n.content.substring(0,130)}...</p></div></div></div>`).join('');
+    document.getElementById("notesContainer").innerHTML = html;
+</script>
+</body>
+</html>

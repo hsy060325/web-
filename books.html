@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影墨时光 · 书库</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:#faf8f5;color:#1e1e2a;}
+        .navbar{background:rgba(255,253,250,0.96);backdrop-filter:blur(4px);padding:0.8rem 0;}
+        .navbar-brand{font-weight:700;font-size:1.7rem;color:#2c3e3b!important;}
+        .navbar-brand i{color:#b87333;}
+        .nav-link{font-weight:500;color:#3a3a44!important;text-decoration:none;}
+        .nav-link:hover,.nav-link.active{color:#b87333!important;}
+        .card-movie{border:none;border-radius:24px;background:white;transition:0.2s;box-shadow:0 12px 28px rgba(0,0,0,0.05);height:100%;}
+        .card-movie:hover{transform:translateY(-5px);}
+        .card-img-top{border-radius:20px 20px 0 0;height:240px;object-fit:cover;width:100%;}
+        .card-body{padding:1.25rem 1.5rem 1.5rem;}
+        .card-body .book-title{font-size:1.05rem;margin-top:0.4rem;margin-bottom:0.15rem;}
+        .card-body .book-meta{color:#6c757d;font-size:0.85rem;margin-bottom:0.5rem;}
+        .card-body .book-review{font-size:0.88rem;line-height:1.6;color:#444;margin-top:0.5rem;margin-bottom:0.8rem;}
+        .rating-star{color:#f5b342;font-size:0.95rem;}
+        .search-bar{max-width:300px;border-radius:40px;padding:0.5rem 1.2rem;border:1px solid #e0ddd8;background:#fff;}
+        .search-bar:focus{box-shadow:0 0 0 3px rgba(184,115,51,0.15);border-color:#b87333;}
+        .pagination .page-link{border:none;border-radius:40px;margin:0 3px;padding:0.5rem 1rem;color:#444;font-weight:500;background:transparent;}
+        .pagination .page-link:hover{background:#f0ebe4;color:#2c3e3b;}
+        .pagination .page-item.active .page-link{background:#b87333;color:#fff;border-radius:40px;}
+        .pagination .page-item.disabled .page-link{color:#bbb;background:transparent;}
+        .page-info{color:#6c757d;font-size:0.9rem;}
+        footer{background:#1e2a28;color:#cccbc7;padding:2rem 0;margin-top:3rem;}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-film"></i> 影墨时光</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarMain"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="movies.html">影视库</a></li>
+                <li class="nav-item"><a class="nav-link active" href="books.html">书库</a></li>
+                <li class="nav-item"><a class="nav-link" href="mytime.html">我的时光</a></li>
+                <li class="nav-item"><a class="nav-link" href="notes.html">推荐笔记</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">管理台</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <h2 class="fw-bold" style="color:#2c3e3b;">📚 墨香书库 · 纸上远行</h2>
+        <input type="text" id="searchBook" class="search-bar" placeholder="🔍 搜索书名...">
+    </div>
+    <div class="row g-4" id="bookList">加载中...</div>
+    <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+        <span class="page-info" id="pageInfo"></span>
+        <nav>
+            <ul class="pagination mb-0" id="pagination"></ul>
+        </nav>
+    </div>
+</main>
+
+<footer><div class="container text-center small">© 影墨时光 — 书单与首页/管理台同步</div></footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const PAGE_SIZE = 8;
+    let currentPage = 1;
+    let allFiltered = [];
+
+    function ensureBooks() {
+        let books = JSON.parse(localStorage.getItem('booksData') || '[]');
+        if (books.length < 30) {
+            const fullBooks = [
+                { id:1, title:"世上为什么要有图书馆", author:"杨素秋", type:"随笔", rating:8.7, review:"公共理想与人文情怀的碰撞", img:"https://picsum.photos/id/24/400/260" },
+                { id:2, title:"赶时间的人", author:"王计兵", type:"诗歌", rating:8.9, review:"外卖骑手的诗意铿锵", img:"https://picsum.photos/id/25/400/260" },
+                { id:3, title:"一百年，许多人，许多事", author:"杨苡", type:"口述史", rating:9.0, review:"世纪老人的沉静回望", img:"https://picsum.photos/id/26/400/260" },
+                { id:4, title:"无尽的玩笑", author:"华莱士", type:"小说", rating:9.2, review:"后现代神作，娱乐至死", img:"https://picsum.photos/id/27/400/260" },
+                { id:5, title:"海浪", author:"伍尔夫", type:"意识流", rating:8.9, review:"六重奏生命诗篇", img:"https://picsum.photos/id/28/400/260" },
+                { id:6, title:"活着", author:"余华", type:"小说", rating:9.4, review:"人是为了活着本身而活着", img:"https://picsum.photos/id/29/400/260" },
+                { id:7, title:"百年孤独", author:"马尔克斯", type:"小说", rating:9.3, review:"魔幻现实主义的巅峰之作", img:"https://picsum.photos/id/30/400/260" },
+                { id:8, title:"三体", author:"刘慈欣", type:"科幻", rating:9.0, review:"中国科幻的里程碑", img:"https://picsum.photos/id/31/400/260" },
+                { id:9, title:"小王子", author:"圣埃克苏佩里", type:"童话", rating:9.1, review:"献给每个大人的纯真寓言", img:"https://picsum.photos/id/32/400/260" },
+                { id:10, title:"红楼梦", author:"曹雪芹", type:"古典", rating:9.6, review:"中国古典文学的巅峰", img:"https://picsum.photos/id/33/400/260" },
+                { id:11, title:"杀死一只知更鸟", author:"哈珀·李", type:"小说", rating:9.0, review:"良知与勇气的教科书", img:"https://picsum.photos/id/34/400/260" },
+                { id:12, title:"1984", author:"乔治·奥威尔", type:"反乌托邦", rating:9.1, review:"思想自由即一切", img:"https://picsum.photos/id/35/400/260" },
+                { id:13, title:"围城", author:"钱钟书", type:"小说", rating:8.9, review:"城外的人想进去，城里的人想出来", img:"https://picsum.photos/id/36/400/260" },
+                { id:14, title:"平凡的世界", author:"路遥", type:"小说", rating:9.2, review:"黄土地上的苦难与奋斗", img:"https://picsum.photos/id/37/400/260" },
+                { id:15, title:"挪威的森林", author:"村上春树", type:"小说", rating:8.7, review:"青春的迷惘与爱恋", img:"https://picsum.photos/id/38/400/260" },
+                { id:16, title:"霍乱时期的爱情", author:"马尔克斯", type:"小说", rating:8.9, review:"跨越半世纪的爱情史诗", img:"https://picsum.photos/id/39/400/260" },
+                { id:17, title:"人类简史", author:"尤瓦尔·赫拉利", type:"历史", rating:9.0, review:"从动物到上帝的宏大叙事", img:"https://picsum.photos/id/40/400/260" },
+                { id:18, title:"月亮与六便士", author:"毛姆", type:"小说", rating:8.8, review:"满地都是六便士，他却抬头看见了月亮", img:"https://picsum.photos/id/41/400/260" },
+                { id:19, title:"沉思录", author:"马可·奥勒留", type:"哲学", rating:8.7, review:"罗马皇帝的内心独白", img:"https://picsum.photos/id/42/400/260" },
+                { id:20, title:"追风筝的人", author:"卡勒德·胡赛尼", type:"小说", rating:8.9, review:"为你，千千万万遍", img:"https://picsum.photos/id/43/400/260" },
+                { id:21, title:"白夜行", author:"东野圭吾", type:"悬疑", rating:9.0, review:"绝望的爱与无尽的守护", img:"https://picsum.photos/id/44/400/260" },
+                { id:22, title:"局外人", author:"加缪", type:"哲学", rating:8.8, review:"荒诞世界的清醒者", img:"https://picsum.photos/id/45/400/260" },
+                { id:23, title:"目送", author:"龙应台", type:"散文", rating:8.6, review:"所谓父女母子一场，就是目送他的背影渐行渐远", img:"https://picsum.photos/id/46/400/260" },
+                { id:24, title:"房思琪的初恋乐园", author:"林奕含", type:"小说", rating:8.9, review:"强暴与文学的互文，痛彻心扉", img:"https://picsum.photos/id/47/400/260" },
+                { id:25, title:"沉默的巡游", author:"东野圭吾", type:"悬疑", rating:8.5, review:"沉默是震耳欲聋的复仇", img:"https://picsum.photos/id/48/400/260" },
+                { id:26, title:"撒哈拉的故事", author:"三毛", type:"散文", rating:8.8, review:"沙漠中的异域浪漫", img:"https://picsum.photos/id/49/400/260" },
+                { id:27, title:"解忧杂货店", author:"东野圭吾", type:"小说", rating:8.7, review:"奇幻而温暖的时空回信", img:"https://picsum.photos/id/50/400/260" },
+                { id:28, title:"鬼吹灯之精绝古城", author:"天下霸唱", type:"冒险", rating:8.3, review:"盗墓小说的开山经典", img:"https://picsum.photos/id/51/400/260" },
+                { id:29, title:"飘", author:"玛格丽特·米切尔", type:"小说", rating:9.1, review:"随风而逝的南方与爱情", img:"https://picsum.photos/id/52/400/260" },
+                { id:30, title:"时间简史", author:"霍金", type:"科普", rating:8.8, review:"探索宇宙与时间的奥秘", img:"https://picsum.photos/id/53/400/260" }
+            ];
+            localStorage.setItem('booksData', JSON.stringify(fullBooks));
+        }
+    }
+
+    function renderBooks(keyword='', page=1) {
+        ensureBooks();
+        let books = JSON.parse(localStorage.getItem('booksData') || '[]');
+        allFiltered = books.filter(b => b.title.toLowerCase().includes(keyword.toLowerCase()));
+        
+        let total = allFiltered.length;
+        let totalPages = Math.ceil(total / PAGE_SIZE) || 1;
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+        currentPage = page;
+
+        let start = (page - 1) * PAGE_SIZE;
+        let pageData = allFiltered.slice(start, start + PAGE_SIZE);
+
+        let html = pageData.map(b => `
+            <div class="col-md-6 col-lg-3">
+                <div class="card-movie h-100">
+                    <img src="${b.img}" class="card-img-top" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <div class="rating-star"><i class="bi bi-star-fill"></i> ${b.rating}</div>
+                        <div class="fw-bold book-title">${b.title}</div>
+                        <div class="book-meta">${b.author} · ${b.type}</div>
+                        <p class="book-review flex-grow-1">${b.review}</p>
+                        <button class="btn btn-sm btn-outline-secondary rounded-pill add-book align-self-start" data-title="${b.title}" style="margin-top:0.5rem;">
+                            <i class="bi bi-bookmark-plus"></i> 想读
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        document.getElementById("bookList").innerHTML = html || `<div class="col-12 text-center py-5" style="color:#6c757d;">📭 暂无书籍</div>`;
+
+        // page info
+        document.getElementById("pageInfo").textContent = total > 0
+            ? `共 ${total} 本 · 第 ${page}/${totalPages} 页`
+            : '';
+
+        // pagination
+        let phtml = '';
+        phtml += `<li class="page-item ${page<=1?'disabled':''}"><a class="page-link" data-page="${page-1}">‹</a></li>`;
+        
+        let startP = Math.max(1, page - 2);
+        let endP = Math.min(totalPages, page + 2);
+        if (startP > 1) { phtml += `<li class="page-item"><a class="page-link" data-page="1">1</a></li>${startP>2?'<li class="page-item disabled"><a class="page-link">…</a></li>':''}`; }
+        for (let i = startP; i <= endP; i++) {
+            phtml += `<li class="page-item ${i===page?'active':''}"><a class="page-link" data-page="${i}">${i}</a></li>`;
+        }
+        if (endP < totalPages) { phtml += `${endP<totalPages-1?'<li class="page-item disabled"><a class="page-link">…</a></li>':''}<li class="page-item"><a class="page-link" data-page="${totalPages}">${totalPages}</a></li>`; }
+        
+        phtml += `<li class="page-item ${page>=totalPages?'disabled':''}"><a class="page-link" data-page="${page+1}">›</a></li>`;
+        document.getElementById("pagination").innerHTML = phtml;
+        
+        // bind add-book
+        $(".add-book").off("click").on("click",function(){
+            let title=$(this).data("title");
+            let arr=JSON.parse(localStorage.getItem("books_wishlist")||"[]");
+            if(!arr.includes(title)) arr.push(title);
+            localStorage.setItem("books_wishlist",JSON.stringify(arr));
+            alert(`📖 《${title}》已加入「我的时光」书单`);
+        });
+    }
+
+    $(document).on("click", ".page-link", function(){
+        let p = parseInt($(this).data("page"));
+        if (!isNaN(p)) renderBooks($("#searchBook").val(), p);
+    });
+
+    $("#searchBook").on("input",function(){ renderBooks($(this).val(), 1); });
+    renderBooks();
+</script>
+</body>
+</html>

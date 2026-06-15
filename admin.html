@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理台 · 影墨CMS模拟</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{background:#eef2f5;font-family:'Inter',sans-serif;}
+        .admin-sidebar{background:#1e2a28;border-radius:28px;padding:1.5rem;color:white;}
+        .admin-card{border-radius:28px;border:none;box-shadow:0 8px 20px rgba(0,0,0,0.05);}
+        .btn-back{background:#b87333;border:none;border-radius:40px;padding:8px 20px;color:white;text-decoration:none;transition:0.2s;display:inline-block;}
+        .btn-back:hover{background:#9b5e2c;color:white;}
+        .navbar{background:white;padding:0.8rem 0;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="btn-back"><i class="bi bi-arrow-left"></i> 返回首页</a>
+    </div>
+</nav>
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="admin-sidebar">
+                <h5><i class="bi bi-gear"></i> 快捷操作</h5>
+                <ul class="nav flex-column mt-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#" @click="showSection='movies'" style="cursor:pointer;">
+                            <i class="bi bi-film"></i> 影视推荐管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#" @click="showSection='books'" style="cursor:pointer;">
+                            <i class="bi bi-book"></i> 书库推荐管理
+                        </a>
+                    </li>
+                </ul>
+                <hr class="bg-white">
+                <p class="small">Vue动态添加/删除项目，模拟后台数据管理<br>数据与首页/影视库/书库同步</p>
+                <div class="mt-3 small text-white-50">
+                    <i class="bi bi-info-circle"></i> 增删改查模拟
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9" id="adminApp">
+            <div v-if="showSection=='movies'">
+                <div class="card admin-card p-4">
+                    <h3><i class="bi bi-film" style="color:#b87333;"></i> 影视动态管理</h3>
+                    <hr>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">影片名称</label>
+                        <input class="form-control rounded-pill" v-model="newMovie.title" placeholder="例如：肖申克的救赎">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">类型</label>
+                        <select class="form-select rounded-pill" v-model="newMovie.type">
+                            <option value="movie">电影</option>
+                            <option value="tv">剧集</option>
+                            <option value="docu">纪录片</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">短评</label>
+                        <input class="form-control rounded-pill" v-model="newMovie.shortReview" placeholder="一句话推荐">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">评分 (0-10)</label>
+                        <input type="number" step="0.1" class="form-control rounded-pill" v-model="newMovie.rating" placeholder="例如：8.5">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">图片链接</label>
+                        <input class="form-control rounded-pill" v-model="newMovie.img" placeholder="https://picsum.photos/id/0/400/260">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">年份</label>
+                        <input class="form-control rounded-pill" v-model="newMovie.year" placeholder="2024">
+                    </div>
+                    <button class="btn btn-dark rounded-pill px-4" @click="addMovie" style="background:#b87333;border:none;">
+                        <i class="bi bi-plus-circle"></i> 添加影视条目
+                    </button>
+                    
+                    <h5 class="mt-4 pt-3">📋 现有影视库 ({{moviesList.length}})</h5>
+                    <div class="list-group mt-2">
+                        <div v-for="(m,idx) in moviesList" class="list-group-item d-flex justify-content-between align-items-center rounded-3 mb-2">
+                            <div>
+                                <strong>{{m.title}}</strong>
+                                <span class="badge bg-secondary ms-2">{{m.type==='movie'?'电影':(m.type==='tv'?'剧集':'纪录片')}}</span>
+                                <br>
+                                <small class="text-muted">{{m.shortReview}} ⭐{{m.rating}}</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill" @click="deleteMovie(idx)">
+                                <i class="bi bi-trash"></i> 删除
+                            </button>
+                        </div>
+                        <div v-if="moviesList.length===0" class="text-center text-muted py-3">暂无影视数据，点击上方添加</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div v-if="showSection=='books'">
+                <div class="card admin-card p-4">
+                    <h3><i class="bi bi-book" style="color:#b87333;"></i> 书库动态管理</h3>
+                    <hr>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">书名</label>
+                        <input class="form-control rounded-pill" v-model="newBook.title" placeholder="例如：活着">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">作者</label>
+                        <input class="form-control rounded-pill" v-model="newBook.author" placeholder="余华">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">类型</label>
+                        <input class="form-control rounded-pill" v-model="newBook.type" placeholder="小说/随笔/诗歌...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">推荐语</label>
+                        <input class="form-control rounded-pill" v-model="newBook.review" placeholder="深度推荐理由">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">评分 (0-10)</label>
+                        <input type="number" step="0.1" class="form-control rounded-pill" v-model="newBook.rating" placeholder="9.0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">图片链接</label>
+                        <input class="form-control rounded-pill" v-model="newBook.img" placeholder="https://picsum.photos/id/24/400/260">
+                    </div>
+                    <button class="btn btn-dark rounded-pill px-4" @click="addBook" style="background:#b87333;border:none;">
+                        <i class="bi bi-plus-circle"></i> 添加书籍
+                    </button>
+                    
+                    <h5 class="mt-4 pt-3">📖 当前书库 ({{booksList.length}})</h5>
+                    <div class="list-group mt-2">
+                        <div v-for="(b,idx) in booksList" class="list-group-item d-flex justify-content-between align-items-center rounded-3 mb-2">
+                            <div>
+                                <strong>{{b.title}}</strong>
+                                <span class="badge bg-secondary ms-2">{{b.author}}</span>
+                                <br>
+                                <small class="text-muted">{{b.review}} ⭐{{b.rating}}</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill" @click="deleteBook(idx)">
+                                <i class="bi bi-trash"></i> 删除
+                            </button>
+                        </div>
+                        <div v-if="booksList.length===0" class="text-center text-muted py-3">暂无书籍数据，点击上方添加</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-4 mt-3 text-muted small">
+    <i class="bi bi-database"></i> 数据实时同步至localStorage · 影视库/书库自动更新
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+<script>
+    function initData() {
+        let movieExisting = JSON.parse(localStorage.getItem('moviesData') || '[]');
+        if(movieExisting.length < 30) {
+            const defaultMovies = [
+                { id:1, title:"奥本海默", type:"movie", year:"2023", rating:8.9, shortReview:"诺兰史诗，原子弹下的道德拷问", img:"https://picsum.photos/id/0/400/260" },
+                { id:2, title:"蜘蛛侠：纵横宇宙", type:"movie", year:"2023", rating:8.6, shortReview:"动画视觉巅峰，多元宇宙狂欢", img:"https://picsum.photos/id/1/400/260" },
+                { id:3, title:"最后生还者", type:"tv", year:"2023", rating:9.0, shortReview:"末日温情，顶级改编", img:"https://picsum.photos/id/2/400/260" },
+                { id:4, title:"地球脉动III", type:"docu", year:"2023", rating:9.5, shortReview:"每一帧都是壁纸，自然礼赞", img:"https://picsum.photos/id/3/400/260" },
+                { id:5, title:"过往人生", type:"movie", year:"2023", rating:8.2, shortReview:"东亚移民的细腻情书", img:"https://picsum.photos/id/20/400/260" },
+                { id:6, title:"肖申克的救赎", type:"movie", year:"1994", rating:9.7, shortReview:"希望是穿破高墙的羽翼", img:"https://picsum.photos/id/4/400/260" },
+                { id:7, title:"霸王别姬", type:"movie", year:"1993", rating:9.6, shortReview:"风华绝代，人生如戏", img:"https://picsum.photos/id/5/400/260" },
+                { id:8, title:"星际穿越", type:"movie", year:"2014", rating:9.4, shortReview:"穿越时空的父女深情", img:"https://picsum.photos/id/6/400/260" },
+                { id:9, title:"盗梦空间", type:"movie", year:"2010", rating:9.3, shortReview:"梦中梦中梦，烧脑神作", img:"https://picsum.photos/id/7/400/260" },
+                { id:10, title:"黑暗骑士", type:"movie", year:"2008", rating:9.2, shortReview:"超级英雄电影的巅峰", img:"https://picsum.photos/id/8/400/260" },
+                { id:11, title:"让子弹飞", type:"movie", year:"2010", rating:9.1, shortReview:"站着把钱挣了", img:"https://picsum.photos/id/9/400/260" },
+                { id:12, title:"绝命毒师", type:"tv", year:"2008", rating:9.6, shortReview:"化学老师变毒枭的史诗", img:"https://picsum.photos/id/10/400/260" },
+                { id:13, title:"权力的游戏", type:"tv", year:"2011", rating:9.4, shortReview:"维斯特洛大陆的权力游戏", img:"https://picsum.photos/id/11/400/260" },
+                { id:14, title:"大明王朝1566", type:"tv", year:"2007", rating:9.7, shortReview:"国产历史剧的巅峰", img:"https://picsum.photos/id/12/400/260" },
+                { id:15, title:"隐秘的角落", type:"tv", year:"2020", rating:8.9, shortReview:"国产悬疑的高光之作", img:"https://picsum.photos/id/13/400/260" },
+                { id:16, title:"蓝色星球II", type:"docu", year:"2017", rating:9.6, shortReview:"海洋深处的震撼之美", img:"https://picsum.photos/id/14/400/260" },
+                { id:17, title:"人类星球", type:"docu", year:"2011", rating:9.4, shortReview:"人与自然共生的奇迹", img:"https://picsum.photos/id/15/400/260" },
+                { id:18, title:"人生七年", type:"docu", year:"1964", rating:9.3, shortReview:"用一生拍摄的纪录片", img:"https://picsum.photos/id/16/400/260" },
+                { id:19, title:"寻梦环游记", type:"movie", year:"2017", rating:9.1, shortReview:"死亡不是终点，遗忘才是", img:"https://picsum.photos/id/17/400/260" },
+                { id:20, title:"千与千寻", type:"movie", year:"2001", rating:9.4, shortReview:"宫崎骏的奇幻世界", img:"https://picsum.photos/id/18/400/260" },
+                { id:21, title:"楚门的世界", type:"movie", year:"1998", rating:9.3, shortReview:"全世界都在陪你演戏", img:"https://picsum.photos/id/19/400/260" },
+                { id:22, title:"控方证人", type:"movie", year:"1957", rating:9.6, shortReview:"反转鼻祖，经典永不过时", img:"https://picsum.photos/id/21/400/260" },
+                { id:23, title:"头脑特工队", type:"movie", year:"2015", rating:8.8, shortReview:"情绪世界的奇妙冒险", img:"https://picsum.photos/id/22/400/260" },
+                { id:24, title:"疯狂动物城", type:"movie", year:"2016", rating:9.2, shortReview:"偏见与梦想的动物乌托邦", img:"https://picsum.photos/id/23/400/260" },
+                { id:25, title:"山海情", type:"tv", year:"2021", rating:9.2, shortReview:"西海固的脱贫史诗", img:"https://picsum.photos/id/54/400/260" },
+                { id:26, title:"漫长的季节", type:"tv", year:"2023", rating:9.4, shortReview:"东北往事与悬疑交织", img:"https://picsum.photos/id/55/400/260" },
+                { id:27, title:"我在故宫修文物", type:"docu", year:"2016", rating:9.4, shortReview:"匠心传承，时间之匠", img:"https://picsum.photos/id/56/400/260" },
+                { id:28, title:"河西走廊", type:"docu", year:"2015", rating:9.7, shortReview:"一部波澜壮阔的史诗", img:"https://picsum.photos/id/57/400/260" },
+                { id:29, title:"美丽人生", type:"movie", year:"1997", rating:9.5, shortReview:"集中营里最美丽的谎言", img:"https://picsum.photos/id/58/400/260" },
+                { id:30, title:"教父", type:"movie", year:"1972", rating:9.3, shortReview:"男人的圣经，黑帮史诗", img:"https://picsum.photos/id/59/400/260" }
+            ];
+            localStorage.setItem('moviesData', JSON.stringify(defaultMovies));
+        }
+        let existing = JSON.parse(localStorage.getItem('booksData') || '[]');
+        if(existing.length < 30) {
+            const defaultBooks = [
+                { id:1, title:"世上为什么要有图书馆", author:"杨素秋", type:"随笔", rating:8.7, review:"公共理想与人文情怀的碰撞", img:"https://picsum.photos/id/24/400/260" },
+                { id:2, title:"赶时间的人", author:"王计兵", type:"诗歌", rating:8.9, review:"外卖骑手的诗意铿锵", img:"https://picsum.photos/id/25/400/260" },
+                { id:3, title:"一百年，许多人，许多事", author:"杨苡", type:"口述史", rating:9.0, review:"世纪老人的沉静回望", img:"https://picsum.photos/id/26/400/260" },
+                { id:4, title:"无尽的玩笑", author:"华莱士", type:"小说", rating:9.2, review:"后现代神作，娱乐至死", img:"https://picsum.photos/id/27/400/260" },
+                { id:5, title:"海浪", author:"伍尔夫", type:"意识流", rating:8.9, review:"六重奏生命诗篇", img:"https://picsum.photos/id/28/400/260" },
+                { id:6, title:"活着", author:"余华", type:"小说", rating:9.4, review:"人是为了活着本身而活着", img:"https://picsum.photos/id/29/400/260" },
+                { id:7, title:"百年孤独", author:"马尔克斯", type:"小说", rating:9.3, review:"魔幻现实主义的巅峰之作", img:"https://picsum.photos/id/30/400/260" },
+                { id:8, title:"三体", author:"刘慈欣", type:"科幻", rating:9.0, review:"中国科幻的里程碑", img:"https://picsum.photos/id/31/400/260" },
+                { id:9, title:"小王子", author:"圣埃克苏佩里", type:"童话", rating:9.1, review:"献给每个大人的纯真寓言", img:"https://picsum.photos/id/32/400/260" },
+                { id:10, title:"红楼梦", author:"曹雪芹", type:"古典", rating:9.6, review:"中国古典文学的巅峰", img:"https://picsum.photos/id/33/400/260" },
+                { id:11, title:"杀死一只知更鸟", author:"哈珀·李", type:"小说", rating:9.0, review:"良知与勇气的教科书", img:"https://picsum.photos/id/34/400/260" },
+                { id:12, title:"1984", author:"乔治·奥威尔", type:"反乌托邦", rating:9.1, review:"思想自由即一切", img:"https://picsum.photos/id/35/400/260" },
+                { id:13, title:"围城", author:"钱钟书", type:"小说", rating:8.9, review:"城外的人想进去，城里的人想出来", img:"https://picsum.photos/id/36/400/260" },
+                { id:14, title:"平凡的世界", author:"路遥", type:"小说", rating:9.2, review:"黄土地上的苦难与奋斗", img:"https://picsum.photos/id/37/400/260" },
+                { id:15, title:"挪威的森林", author:"村上春树", type:"小说", rating:8.7, review:"青春的迷惘与爱恋", img:"https://picsum.photos/id/38/400/260" },
+                { id:16, title:"霍乱时期的爱情", author:"马尔克斯", type:"小说", rating:8.9, review:"跨越半世纪的爱情史诗", img:"https://picsum.photos/id/39/400/260" },
+                { id:17, title:"人类简史", author:"尤瓦尔·赫拉利", type:"历史", rating:9.0, review:"从动物到上帝的宏大叙事", img:"https://picsum.photos/id/40/400/260" },
+                { id:18, title:"月亮与六便士", author:"毛姆", type:"小说", rating:8.8, review:"满地都是六便士，他却抬头看见了月亮", img:"https://picsum.photos/id/41/400/260" },
+                { id:19, title:"沉思录", author:"马可·奥勒留", type:"哲学", rating:8.7, review:"罗马皇帝的内心独白", img:"https://picsum.photos/id/42/400/260" },
+                { id:20, title:"追风筝的人", author:"卡勒德·胡赛尼", type:"小说", rating:8.9, review:"为你，千千万万遍", img:"https://picsum.photos/id/43/400/260" },
+                { id:21, title:"白夜行", author:"东野圭吾", type:"悬疑", rating:9.0, review:"绝望的爱与无尽的守护", img:"https://picsum.photos/id/44/400/260" },
+                { id:22, title:"局外人", author:"加缪", type:"哲学", rating:8.8, review:"荒诞世界的清醒者", img:"https://picsum.photos/id/45/400/260" },
+                { id:23, title:"目送", author:"龙应台", type:"散文", rating:8.6, review:"所谓父女母子一场，就是目送他的背影渐行渐远", img:"https://picsum.photos/id/46/400/260" },
+                { id:24, title:"房思琪的初恋乐园", author:"林奕含", type:"小说", rating:8.9, review:"强暴与文学的互文，痛彻心扉", img:"https://picsum.photos/id/47/400/260" },
+                { id:25, title:"沉默的巡游", author:"东野圭吾", type:"悬疑", rating:8.5, review:"沉默是震耳欲聋的复仇", img:"https://picsum.photos/id/48/400/260" },
+                { id:26, title:"撒哈拉的故事", author:"三毛", type:"散文", rating:8.8, review:"沙漠中的异域浪漫", img:"https://picsum.photos/id/49/400/260" },
+                { id:27, title:"解忧杂货店", author:"东野圭吾", type:"小说", rating:8.7, review:"奇幻而温暖的时空回信", img:"https://picsum.photos/id/50/400/260" },
+                { id:28, title:"鬼吹灯之精绝古城", author:"天下霸唱", type:"冒险", rating:8.3, review:"盗墓小说的开山经典", img:"https://picsum.photos/id/51/400/260" },
+                { id:29, title:"飘", author:"玛格丽特·米切尔", type:"小说", rating:9.1, review:"随风而逝的南方与爱情", img:"https://picsum.photos/id/52/400/260" },
+                { id:30, title:"时间简史", author:"霍金", type:"科普", rating:8.8, review:"探索宇宙与时间的奥秘", img:"https://picsum.photos/id/53/400/260" }
+            ];
+            localStorage.setItem('booksData', JSON.stringify(defaultBooks));
+        }
+        if(!localStorage.getItem('yingshi_watchlist')) localStorage.setItem('yingshi_watchlist', '[]');
+        if(!localStorage.getItem('books_wishlist')) localStorage.setItem('books_wishlist', '[]');
+    }
+    initData();
+
+    new Vue({
+        el: "#adminApp",
+        data: {
+            showSection: "movies",
+            moviesList: [],
+            booksList: [],
+            newMovie: {
+                title: "",
+                type: "movie",
+                shortReview: "",
+                rating: 8.0,
+                img: "https://picsum.photos/id/10/400/260",
+                year: "2024"
+            },
+            newBook: {
+                title: "",
+                author: "",
+                type: "",
+                review: "",
+                rating: 8.0,
+                img: "https://picsum.photos/id/30/400/260"
+            }
+        },
+        mounted() {
+            this.loadMovies();
+            this.loadBooks();
+        },
+        methods: {
+            loadMovies() {
+                this.moviesList = JSON.parse(localStorage.getItem('moviesData') || '[]');
+            },
+            loadBooks() {
+                this.booksList = JSON.parse(localStorage.getItem('booksData') || '[]');
+            },
+            saveMovies() {
+                localStorage.setItem('moviesData', JSON.stringify(this.moviesList));
+            },
+            saveBooks() {
+                localStorage.setItem('booksData', JSON.stringify(this.booksList));
+            },
+            addMovie() {
+                if(!this.newMovie.title.trim()) {
+                    alert("请填写影片名称");
+                    return;
+                }
+                const newId = Date.now();
+                this.moviesList.push({
+                    id: newId,
+                    title: this.newMovie.title,
+                    type: this.newMovie.type,
+                    year: this.newMovie.year || "2024",
+                    rating: parseFloat(this.newMovie.rating) || 8.0,
+                    shortReview: this.newMovie.shortReview || "精彩推荐",
+                    img: this.newMovie.img || "https://picsum.photos/id/10/400/260"
+                });
+                this.saveMovies();
+                this.loadMovies();
+                this.newMovie = { title: "", type: "movie", shortReview: "", rating: 8.0, img: "https://picsum.photos/id/10/400/260", year: "2024" };
+                alert("✅ 影视条目添加成功！");
+            },
+            deleteMovie(idx) {
+                if(confirm("确定要删除这部影片吗？")) {
+                    this.moviesList.splice(idx, 1);
+                    this.saveMovies();
+                    this.loadMovies();
+                    alert("已删除");
+                }
+            },
+            addBook() {
+                if(!this.newBook.title.trim()) {
+                    alert("请填写书名");
+                    return;
+                }
+                const newId = Date.now();
+                this.booksList.push({
+                    id: newId,
+                    title: this.newBook.title,
+                    author: this.newBook.author || "未知作者",
+                    type: this.newBook.type || "文学",
+                    rating: parseFloat(this.newBook.rating) || 8.0,
+                    review: this.newBook.review || "优质推荐",
+                    img: this.newBook.img || "https://picsum.photos/id/30/400/260"
+                });
+                this.saveBooks();
+                this.loadBooks();
+                this.newBook = { title: "", author: "", type: "", review: "", rating: 8.0, img: "https://picsum.photos/id/30/400/260" };
+                alert("✅ 书籍添加成功！");
+            },
+            deleteBook(idx) {
+                if(confirm("确定要删除这本书吗？")) {
+                    this.booksList.splice(idx, 1);
+                    this.saveBooks();
+                    this.loadBooks();
+                    alert("已删除");
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

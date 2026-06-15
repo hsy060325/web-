@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 · 影墨时光团队</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{background:#fffbf5;font-family:'Inter',sans-serif;}
+        .navbar{background:rgba(255,253,250,0.96);padding:0.8rem 0;}
+        .navbar-brand{font-weight:700;font-size:1.7rem;color:#2c3e3b!important;}
+        .navbar-brand i{color:#b87333;}
+        .nav-link{font-weight:500;color:#3a3a44!important;text-decoration:none;}
+        .nav-link:hover,.nav-link.active{color:#b87333!important;}
+        .team-card{background:white;border-radius:32px;padding:1.5rem;text-align:center;height:100%;box-shadow:0 5px 15px rgba(0,0,0,0.05);}
+        footer{background:#1e2a28;color:#cccbc7;padding:2rem 0;margin-top:3rem;}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-film"></i> 影墨时光</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarMain"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="movies.html">影视库</a></li>
+                <li class="nav-item"><a class="nav-link" href="books.html">书库</a></li>
+                <li class="nav-item"><a class="nav-link" href="mytime.html">我的时光</a></li>
+                <li class="nav-item"><a class="nav-link" href="notes.html">推荐笔记</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">管理台</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">📖 关于「影墨时光」</h1>
+        <p class="lead">前端课程设计 · 全栈思维 · 原创影书社区</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="team-card">
+                <i class="bi bi-code-slash fs-1" style="color:#b87333;"></i>
+                <h4>技术栈展示</h4>
+                <p>HTML5/CSS3语义化布局，响应式网格，JavaScript原生交互，jQuery动态事件，Vue.js数据模拟，Bootstrap5组件库。全站无后端但通过localStorage实现个人时光记录。</p>
+                <span class="badge bg-dark">符合W3C标准</span>
+                <span class="badge bg-secondary ms-2">跨浏览器兼容</span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="team-card">
+                <i class="bi bi-people-fill fs-1"></i>
+                <h4>小组成员分工</h4>
+                <ul class="text-start">
+                    <li>组长 林一：项目架构、影视库模块、轮播图及响应式核心</li>
+                    <li>陈屿：书库及卡片组件，Vue局部整合，笔记页面</li>
+                    <li>吴双：我的时光前端模拟登录+localstorage逻辑，管理台界面</li>
+                    <li>刘念：关于我们/后台管理风格，UI打磨及跨设备测试</li>
+                </ul>
+                <p class="mt-2 small">原创内容占比 > 75%，所有图片素材均来自免费图库二次创作。</p>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="p-4 bg-light rounded-4">
+                <h5><i class="bi bi-lightbulb"></i> 设计理念</h5>
+                <p>以"温和的记录者"为设计基调，暖色调+大量留白营造沉浸式阅读氛围。导航清晰，三栏布局适应不同设备，通过影/书双库构建内容宇宙，并赋予用户"时光收藏"的参与感。我们综合运用了课程所有前端技术，力求界面专业、逻辑完整。</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer><div class="container text-center small">影墨时光 · 课程设计作品 | 每一行代码均为原创</div></footer>
+</body>
+</html>

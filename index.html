@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影墨时光 | 首页</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:#faf8f5;color:#1e1e2a;}
+        .navbar{background:rgba(255,253,250,0.96);backdrop-filter:blur(4px);box-shadow:0 2px 12px rgba(0,0,0,0.03);padding:0.8rem 0;}
+        .navbar-brand{font-weight:700;font-size:1.7rem;color:#2c3e3b!important;}
+        .navbar-brand i{color:#b87333;}
+        .nav-link{font-weight:500;color:#3a3a44!important;margin:0 0.3rem;}
+        .nav-link:hover,.nav-link.active{color:#b87333!important;}
+        .hero-carousel{border-radius:0 0 32px 32px;overflow:hidden;}
+        .carousel-item{height:75vh;min-height:450px;background-size:cover;background-position:center;}
+        .carousel-caption-custom{position:absolute;bottom:25%;left:8%;max-width:500px;text-align:left;}
+        .carousel-caption-custom h1{font-size:2.8rem;font-weight:800;color:white;text-shadow:0 2px 10px rgba(0,0,0,0.3);}
+        .carousel-caption-custom p{color:white;text-shadow:0 1px 5px rgba(0,0,0,0.3);}
+        .btn-outline-light-custom{border:1.5px solid white;background:transparent;padding:0.7rem 1.9rem;border-radius:40px;color:white;text-decoration:none;display:inline-block;transition:0.2s;}
+        .btn-outline-light-custom:hover{background:white;color:#2c3e3b;}
+        .section-title{font-size:2rem;font-weight:700;margin-bottom:2rem;position:relative;display:inline-block;}
+        .section-title:after{content:'';position:absolute;bottom:-10px;left:0;width:55px;height:3px;background:#b87333;border-radius:4px;}
+        .card-movie{border:none;border-radius:24px;background:white;transition:transform 0.25s,box-shadow 0.3s;box-shadow:0 12px 28px rgba(0,0,0,0.05);height:100%;}
+        .card-movie:hover{transform:translateY(-6px);box-shadow:0 20px 30px -12px rgba(0,0,0,0.15);}
+        .card-img-top{border-radius:20px 20px 0 0;object-fit:cover;height:230px;width:100%;}
+        .card-body{padding:1.1rem 1.3rem 1.3rem;}
+        .card-body .home-title{font-size:1rem;font-weight:700;margin-top:0.3rem;margin-bottom:0.15rem;}
+        .card-body .home-sub{font-size:0.82rem;color:#6c757d;margin-bottom:0.6rem;line-height:1.4;}
+        .card-body .home-btn{margin-top:0.4rem;}
+        .rating-star{color:#f5b342;font-size:0.9rem;}
+        .quote-card{background:#e8e2d9;border-radius:36px;padding:2rem;text-align:center;margin:2rem 0;}
+        footer{background:#1e2a28;color:#cccbc7;padding:3rem 0 1.5rem;margin-top:3rem;}
+        @media(max-width:768px){.carousel-item{height:55vh;}.carousel-caption-custom h1{font-size:1.8rem;}}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-film"></i> 影墨时光</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="movies.html">影视库</a></li>
+                <li class="nav-item"><a class="nav-link" href="books.html">书库</a></li>
+                <li class="nav-item"><a class="nav-link" href="mytime.html">我的时光</a></li>
+                <li class="nav-item"><a class="nav-link" href="notes.html">推荐笔记</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">管理台</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image:linear-gradient(0deg,rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url('https://picsum.photos/id/20/1600/800');background-size:cover;background-position:center;">
+                <div class="carousel-caption-custom">
+                    <h1>光影之间，寻回触动</h1>
+                    <p>每一帧画面，都是对日常的温柔重构。</p>
+                    <a href="movies.html" class="btn-outline-light-custom">探索片库 →</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image:linear-gradient(0deg,rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url('https://picsum.photos/id/104/1600/800');background-size:cover;background-position:center;">
+                <div class="carousel-caption-custom">
+                    <h1>墨香未散，阅见山海</h1>
+                    <p>书页间的智慧与情感，构筑心灵的避难所。</p>
+                    <a href="books.html" class="btn-outline-light-custom">翻阅书单 →</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image:linear-gradient(0deg,rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url('https://picsum.photos/id/30/1600/800');background-size:cover;background-position:center;">
+                <div class="carousel-caption-custom">
+                    <h1>记录你的时光刻度</h1>
+                    <p>标记想看，书写感悟 —— 打造专属影视与书籍日记。</p>
+                    <a href="mytime.html" class="btn-outline-light-custom">开启时光本 →</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+    </div>
+
+    <div class="container py-5">
+        <div class="quote-card" id="dailyQuote">
+            <i class="bi bi-chat-right-quote-fill" style="font-size:2rem;color:#b87333;"></i>
+            <div class="quote-text mt-2 fs-4 fst-italic" id="quoteText">加载中...</div>
+            <div class="mt-2 text-muted" id="quoteAuthor">—— 影墨时光</div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title">🎬 热门影视推荐</h2>
+            <a href="movies.html" class="text-decoration-none" style="color:#b87333;">查看更多 →</a>
+        </div>
+        <div class="row g-4" id="movieCards"></div>
+
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+            <h2 class="section-title">📖 编辑甄选·书卷时光</h2>
+            <a href="books.html" class="text-decoration-none" style="color:#b87333;">完整书库 →</a>
+        </div>
+        <div class="row g-4" id="bookCards"></div>
+    </div>
+</main>
+
+<footer>
+    <div class="container text-center small">© 2025 影墨时光 | 课程设计作品 · 原创内容 > 75%</div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function initData() {
+        let mv = JSON.parse(localStorage.getItem('moviesData') || '[]');
+        if (mv.length < 30) {
+            const fullMovies = [
+                { id:1, title:"奥本海默", type:"movie", year:"2023", rating:8.9, shortReview:"诺兰史诗，原子弹下的道德拷问", img:"https://picsum.photos/id/0/400/260" },
+                { id:2, title:"蜘蛛侠：纵横宇宙", type:"movie", year:"2023", rating:8.6, shortReview:"动画视觉巅峰，多元宇宙狂欢", img:"https://picsum.photos/id/1/400/260" },
+                { id:3, title:"最后生还者", type:"tv", year:"2023", rating:9.0, shortReview:"末日温情，顶级改编", img:"https://picsum.photos/id/2/400/260" },
+                { id:4, title:"地球脉动III", type:"docu", year:"2023", rating:9.5, shortReview:"每一帧都是壁纸，自然礼赞", img:"https://picsum.photos/id/3/400/260" },
+                { id:5, title:"过往人生", type:"movie", year:"2023", rating:8.2, shortReview:"东亚移民的细腻情书", img:"https://picsum.photos/id/20/400/260" },
+                { id:6, title:"肖申克的救赎", type:"movie", year:"1994", rating:9.7, shortReview:"希望是穿破高墙的羽翼", img:"https://picsum.photos/id/4/400/260" },
+                { id:7, title:"霸王别姬", type:"movie", year:"1993", rating:9.6, shortReview:"风华绝代，人生如戏", img:"https://picsum.photos/id/5/400/260" },
+                { id:8, title:"星际穿越", type:"movie", year:"2014", rating:9.4, shortReview:"穿越时空的父女深情", img:"https://picsum.photos/id/6/400/260" },
+                { id:9, title:"盗梦空间", type:"movie", year:"2010", rating:9.3, shortReview:"梦中梦中梦，烧脑神作", img:"https://picsum.photos/id/7/400/260" },
+                { id:10, title:"黑暗骑士", type:"movie", year:"2008", rating:9.2, shortReview:"超级英雄电影的巅峰", img:"https://picsum.photos/id/8/400/260" },
+                { id:11, title:"让子弹飞", type:"movie", year:"2010", rating:9.1, shortReview:"站着把钱挣了", img:"https://picsum.photos/id/9/400/260" },
+                { id:12, title:"绝命毒师", type:"tv", year:"2008", rating:9.6, shortReview:"化学老师变毒枭的史诗", img:"https://picsum.photos/id/10/400/260" },
+                { id:13, title:"权力的游戏", type:"tv", year:"2011", rating:9.4, shortReview:"维斯特洛大陆的权力游戏", img:"https://picsum.photos/id/11/400/260" },
+                { id:14, title:"大明王朝1566", type:"tv", year:"2007", rating:9.7, shortReview:"国产历史剧的巅峰", img:"https://picsum.photos/id/12/400/260" },
+                { id:15, title:"隐秘的角落", type:"tv", year:"2020", rating:8.9, shortReview:"国产悬疑的高光之作", img:"https://picsum.photos/id/13/400/260" },
+                { id:16, title:"蓝色星球II", type:"docu", year:"2017", rating:9.6, shortReview:"海洋深处的震撼之美", img:"https://picsum.photos/id/14/400/260" },
+                { id:17, title:"人类星球", type:"docu", year:"2011", rating:9.4, shortReview:"人与自然共生的奇迹", img:"https://picsum.photos/id/15/400/260" },
+                { id:18, title:"人生七年", type:"docu", year:"1964", rating:9.3, shortReview:"用一生拍摄的纪录片", img:"https://picsum.photos/id/16/400/260" },
+                { id:19, title:"寻梦环游记", type:"movie", year:"2017", rating:9.1, shortReview:"死亡不是终点，遗忘才是", img:"https://picsum.photos/id/17/400/260" },
+                { id:20, title:"千与千寻", type:"movie", year:"2001", rating:9.4, shortReview:"宫崎骏的奇幻世界", img:"https://picsum.photos/id/18/400/260" },
+                { id:21, title:"楚门的世界", type:"movie", year:"1998", rating:9.3, shortReview:"全世界都在陪你演戏", img:"https://picsum.photos/id/19/400/260" },
+                { id:22, title:"控方证人", type:"movie", year:"1957", rating:9.6, shortReview:"反转鼻祖，经典永不过时", img:"https://picsum.photos/id/21/400/260" },
+                { id:23, title:"头脑特工队", type:"movie", year:"2015", rating:8.8, shortReview:"情绪世界的奇妙冒险", img:"https://picsum.photos/id/22/400/260" },
+                { id:24, title:"疯狂动物城", type:"movie", year:"2016", rating:9.2, shortReview:"偏见与梦想的动物乌托邦", img:"https://picsum.photos/id/23/400/260" },
+                { id:25, title:"山海情", type:"tv", year:"2021", rating:9.2, shortReview:"西海固的脱贫史诗", img:"https://picsum.photos/id/54/400/260" },
+                { id:26, title:"漫长的季节", type:"tv", year:"2023", rating:9.4, shortReview:"东北往事与悬疑交织", img:"https://picsum.photos/id/55/400/260" },
+                { id:27, title:"我在故宫修文物", type:"docu", year:"2016", rating:9.4, shortReview:"匠心传承，时间之匠", img:"https://picsum.photos/id/56/400/260" },
+                { id:28, title:"河西走廊", type:"docu", year:"2015", rating:9.7, shortReview:"一部波澜壮阔的史诗", img:"https://picsum.photos/id/57/400/260" },
+                { id:29, title:"美丽人生", type:"movie", year:"1997", rating:9.5, shortReview:"集中营里最美丽的谎言", img:"https://picsum.photos/id/58/400/260" },
+                { id:30, title:"教父", type:"movie", year:"1972", rating:9.3, shortReview:"男人的圣经，黑帮史诗", img:"https://picsum.photos/id/59/400/260" }
+            ];
+            localStorage.setItem('moviesData', JSON.stringify(fullMovies));
+        }
+        let bk = JSON.parse(localStorage.getItem('booksData') || '[]');
+        if (bk.length < 30) {
+            const fullBooks = [
+                { id:1, title:"世上为什么要有图书馆", author:"杨素秋", type:"随笔", rating:8.7, review:"公共理想与人文情怀的碰撞", img:"https://picsum.photos/id/24/400/260" },
+                { id:2, title:"赶时间的人", author:"王计兵", type:"诗歌", rating:8.9, review:"外卖骑手的诗意铿锵", img:"https://picsum.photos/id/25/400/260" },
+                { id:3, title:"一百年，许多人，许多事", author:"杨苡", type:"口述史", rating:9.0, review:"世纪老人的沉静回望", img:"https://picsum.photos/id/26/400/260" },
+                { id:4, title:"无尽的玩笑", author:"华莱士", type:"小说", rating:9.2, review:"后现代神作，娱乐至死", img:"https://picsum.photos/id/27/400/260" },
+                { id:5, title:"海浪", author:"伍尔夫", type:"意识流", rating:8.9, review:"六重奏生命诗篇", img:"https://picsum.photos/id/28/400/260" },
+                { id:6, title:"活着", author:"余华", type:"小说", rating:9.4, review:"人是为了活着本身而活着", img:"https://picsum.photos/id/29/400/260" },
+                { id:7, title:"百年孤独", author:"马尔克斯", type:"小说", rating:9.3, review:"魔幻现实主义的巅峰之作", img:"https://picsum.photos/id/30/400/260" },
+                { id:8, title:"三体", author:"刘慈欣", type:"科幻", rating:9.0, review:"中国科幻的里程碑", img:"https://picsum.photos/id/31/400/260" },
+                { id:9, title:"小王子", author:"圣埃克苏佩里", type:"童话", rating:9.1, review:"献给每个大人的纯真寓言", img:"https://picsum.photos/id/32/400/260" },
+                { id:10, title:"红楼梦", author:"曹雪芹", type:"古典", rating:9.6, review:"中国古典文学的巅峰", img:"https://picsum.photos/id/33/400/260" },
+                { id:11, title:"杀死一只知更鸟", author:"哈珀·李", type:"小说", rating:9.0, review:"良知与勇气的教科书", img:"https://picsum.photos/id/34/400/260" },
+                { id:12, title:"1984", author:"乔治·奥威尔", type:"反乌托邦", rating:9.1, review:"思想自由即一切", img:"https://picsum.photos/id/35/400/260" },
+                { id:13, title:"围城", author:"钱钟书", type:"小说", rating:8.9, review:"城外的人想进去，城里的人想出来", img:"https://picsum.photos/id/36/400/260" },
+                { id:14, title:"平凡的世界", author:"路遥", type:"小说", rating:9.2, review:"黄土地上的苦难与奋斗", img:"https://picsum.photos/id/37/400/260" },
+                { id:15, title:"挪威的森林", author:"村上春树", type:"小说", rating:8.7, review:"青春的迷惘与爱恋", img:"https://picsum.photos/id/38/400/260" },
+                { id:16, title:"霍乱时期的爱情", author:"马尔克斯", type:"小说", rating:8.9, review:"跨越半世纪的爱情史诗", img:"https://picsum.photos/id/39/400/260" },
+                { id:17, title:"人类简史", author:"尤瓦尔·赫拉利", type:"历史", rating:9.0, review:"从动物到上帝的宏大叙事", img:"https://picsum.photos/id/40/400/260" },
+                { id:18, title:"月亮与六便士", author:"毛姆", type:"小说", rating:8.8, review:"满地都是六便士，他却抬头看见了月亮", img:"https://picsum.photos/id/41/400/260" },
+                { id:19, title:"沉思录", author:"马可·奥勒留", type:"哲学", rating:8.7, review:"罗马皇帝的内心独白", img:"https://picsum.photos/id/42/400/260" },
+                { id:20, title:"追风筝的人", author:"卡勒德·胡赛尼", type:"小说", rating:8.9, review:"为你，千千万万遍", img:"https://picsum.photos/id/43/400/260" },
+                { id:21, title:"白夜行", author:"东野圭吾", type:"悬疑", rating:9.0, review:"绝望的爱与无尽的守护", img:"https://picsum.photos/id/44/400/260" },
+                { id:22, title:"局外人", author:"加缪", type:"哲学", rating:8.8, review:"荒诞世界的清醒者", img:"https://picsum.photos/id/45/400/260" },
+                { id:23, title:"目送", author:"龙应台", type:"散文", rating:8.6, review:"所谓父女母子一场，就是目送他的背影渐行渐远", img:"https://picsum.photos/id/46/400/260" },
+                { id:24, title:"房思琪的初恋乐园", author:"林奕含", type:"小说", rating:8.9, review:"强暴与文学的互文，痛彻心扉", img:"https://picsum.photos/id/47/400/260" },
+                { id:25, title:"沉默的巡游", author:"东野圭吾", type:"悬疑", rating:8.5, review:"沉默是震耳欲聋的复仇", img:"https://picsum.photos/id/48/400/260" },
+                { id:26, title:"撒哈拉的故事", author:"三毛", type:"散文", rating:8.8, review:"沙漠中的异域浪漫", img:"https://picsum.photos/id/49/400/260" },
+                { id:27, title:"解忧杂货店", author:"东野圭吾", type:"小说", rating:8.7, review:"奇幻而温暖的时空回信", img:"https://picsum.photos/id/50/400/260" },
+                { id:28, title:"鬼吹灯之精绝古城", author:"天下霸唱", type:"冒险", rating:8.3, review:"盗墓小说的开山经典", img:"https://picsum.photos/id/51/400/260" },
+                { id:29, title:"飘", author:"玛格丽特·米切尔", type:"小说", rating:9.1, review:"随风而逝的南方与爱情", img:"https://picsum.photos/id/52/400/260" },
+                { id:30, title:"时间简史", author:"霍金", type:"科普", rating:8.8, review:"探索宇宙与时间的奥秘", img:"https://picsum.photos/id/53/400/260" }
+            ];
+            localStorage.setItem('booksData', JSON.stringify(fullBooks));
+        }
+        if(!localStorage.getItem('yingshi_watchlist')) localStorage.setItem('yingshi_watchlist', '[]');
+        if(!localStorage.getItem('books_wishlist')) localStorage.setItem('books_wishlist', '[]');
+    }
+    initData();
+
+    const quotes = [
+        { text:"电影发明后，人类的生命至少延长了三倍。", author:"杨德昌《一一》" },
+        { text:"阅读就是在有限的人生里，活出无数种人生版本。", author:"影墨时光" },
+        { text:"影像与文字，都是时间的容器。", author:"小组原创" }
+    ];
+    function randomQuote() {
+        const q = quotes[Math.floor(Math.random()*quotes.length)];
+        $('#quoteText').text(`“${q.text}”`);
+        $('#quoteAuthor').html(`—— ${q.author}`);
+    }
+    randomQuote();
+
+    function renderHome() {
+        let movies = JSON.parse(localStorage.getItem('moviesData') || '[]').slice(0,4);
+        let html = movies.map(m => `
+            <div class="col-md-3 col-sm-6">
+                <div class="card-movie">
+                    <img src="${m.img}" class="card-img-top" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <div class="rating-star"><i class="bi bi-star-fill"></i> ${m.rating}</div>
+                        <div class="home-title">${m.title}</div>
+                        <div class="home-sub flex-grow-1">${m.shortReview}</div>
+                        <button class="btn btn-sm btn-outline-secondary rounded-pill add-watch align-self-start home-btn" data-title="${m.title}"><i class="bi bi-heart"></i> 想看</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        $('#movieCards').html(html || '<div class="col-12">暂无数据</div>');
+
+        let books = JSON.parse(localStorage.getItem('booksData') || '[]').slice(0,4);
+        let html2 = books.map(b => `
+            <div class="col-md-3 col-sm-6">
+                <div class="card-movie">
+                    <img src="${b.img}" class="card-img-top" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <div class="rating-star"><i class="bi bi-star-fill"></i> ${b.rating}</div>
+                        <div class="home-title">${b.title}</div>
+                        <div class="home-sub flex-grow-1">${b.author}</div>
+                        <button class="btn btn-sm btn-outline-secondary rounded-pill add-book align-self-start home-btn" data-title="${b.title}"><i class="bi bi-bookmark-plus"></i> 想读</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        $('#bookCards').html(html2);
+
+        $('.add-watch').off('click').on('click',function(e){
+            e.stopPropagation();
+            let title=$(this).data('title');
+            let arr=JSON.parse(localStorage.getItem('yingshi_watchlist')||'[]');
+            if(!arr.includes(title)) arr.push(title);
+            localStorage.setItem('yingshi_watchlist',JSON.stringify(arr));
+            alert(`✅ "${title}" 已加入「我的时光」`);
+        });
+        $('.add-book').off('click').on('click',function(e){
+            e.stopPropagation();
+            let title=$(this).data('title');
+            let arr=JSON.parse(localStorage.getItem('books_wishlist')||'[]');
+            if(!arr.includes(title)) arr.push(title);
+            localStorage.setItem('books_wishlist',JSON.stringify(arr));
+            alert(`📚 《${title}》已加入「我的时光」`);
+        });
+    }
+    renderHome();
+</script>
+</body>
+</html>
